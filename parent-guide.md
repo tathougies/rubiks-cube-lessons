@@ -63,7 +63,17 @@ Ask the child to (1) identify the goal, (2) explain what will move, (3) predict 
 
 ### 3 — Identity and white cross
 
-**Watch for:** accepting a white cross with mismatched side colors. **Answers:** R9 = R, R27 = R3, R100 = I, R1001 = R; R2 has order 2. Model the daisy as a convenient method, not an algebraic necessity.
+**Short worksheet path:** 3A tracks a corner through four R turns; 3B uses ordinary division with remainder; 3C builds a daisy; 3D solves the matched white cross. Give one sheet at a time. The practical sheets may take longer than ten minutes at first, especially on a scrambled cube.
+
+**Worksheet answers:** 3A: marker returns to upper left; yes; 1, 0, 3; yes. 3B: three extra turns after crossing out eight; groups/remainders 2/1, 4/2, 6/3, 25/0; a million has remainder zero. 3C/3D: physical checks, not written answers.
+
+**Math answers:** $R^9=R$, $R^{27}=R'$, $R^{100}=I$, $R^{1001}=R$. Order of R2 is 2; 243 divided by 4 leaves 3. The operation table rows are I R R2 R'; R R2 R' I; R2 R' I R; R' I R R2. A move of order seven repeated 1,000 times has six extra repetitions because 1,000 = 142 × 7 + 6. Emphasize that superscripts count repetitions, while ordinary notation R2 is one half turn.
+
+**Daisy coaching:** Yellow up throughout. White pointing down: hold the edge's mate at front, free UF with U turns, then F2. White pointing sideways: regrip around the vertical axis so white faces front. FR: free UR, do R; FL: free UL, do L'. UF with white pointing front: F puts it in FR; DF with white pointing front: free UF first, then F puts it in FL. Use the corresponding middle case after either F. Always make room before lifting, preserving the petals already on U. Clockwise is viewed head-on at the named face. A gray diagram square is intentionally masked, not an actual gray sticker.
+
+**Cross coaching:** For each petal, turn only U until the nonwhite edge sticker matches its side center. Regrip to make that side front, then F2. Do not turn D. A finished cross has all four white edges correctly positioned and oriented, not just four white stickers. Leave white on bottom after completion. The diagram examples and procedure are checked with a facelet simulator on 400 deterministic scrambles covering all 24 oriented edge locations; the later solving algorithms have not yet been verified.
+
+**Milestone:** She can make the matched cross with the reference sheet and explain how complete cycles disappear when calculating repetitions. If needed, start with a cube that has only a few turns of scramble, then try a random one.
 
 ### 4 — Inverses and first-layer corners
 

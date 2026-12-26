@@ -2,7 +2,7 @@
 
 Ten lessons in patterns, permutations, symmetry, and group theory, aimed at a mathematically curious second- or third-grader who knows fractions, long division, and factorization. The practical goal is to solve a standard 3×3 cube by the end.
 
-**Status: workbook in development.** Lessons 1–2 are finished student-facing chapters; lessons 3–10 remain detailed, teachable outlines. The Markdown is the canonical curriculum source; the LaTeX book is generated from it.
+**Status: workbook in development.** Lessons 1–3 are finished student-facing chapters; lessons 4–10 remain detailed, teachable outlines. The Markdown is the canonical curriculum source; the LaTeX book is generated from it.
 
 ## Build
 
@@ -35,11 +35,11 @@ On every push or pull request, GitHub Actions runs checks, compiles `book.pdf`, 
 
 ## Correctness notes
 
-The beginner-method algorithms in this outline are conventional but depend on consistent viewing orientation. Each algorithm needs a verified, diagrammed execution case before this becomes a standalone child-facing textbook. `tools/check.py` validates structural information, not full cube group behavior. A simulator with orientation conventions and property-based tests is a planned next milestone.
+The beginner-method algorithms in this outline are conventional but depend on consistent viewing orientation. Each algorithm needs a verified, diagrammed execution case before this becomes a standalone child-facing textbook. `tools/check.py` validates structural information, not full cube group behavior. The facelet simulator in `tools/test_turns.py` and `tools/cross.py` tests turn conventions and the complete Lesson 3 daisy/cross method on 400 deterministic scrambles. The cross diagrams are generated from reachable cube states; later algorithms still need verification.
 
 ## Student workbook chapters
 
-Lessons 1 and 2 are now written for the child, with vector diagrams, physical experiments, answer space, and a corresponding parent answer key. Use `make lesson1` and `make lesson2` for the standalone printable chapters. The remaining lessons are outline drafts. The Actions artifact includes all generated PDFs.
+Lessons 1–3 are now written for the child, with vector diagrams, physical experiments, answer space, and a corresponding parent answer key. Use `make lesson1`, `make lesson2`, and `make lesson3` for the standalone printable chapters. The remaining lessons are outline drafts. The Actions artifact includes all generated PDFs.
 
 ## Website and GitHub Pages
 
@@ -49,8 +49,8 @@ On a push to `main`, GitHub Actions builds the site, uploads the PDFs as downloa
 
 The intended public address is https://tathougies.github.io/rubiks-cube-lessons/ once Pages is enabled and deployed.
 
-Edit `site/index.html`, `site/style.css`, or `tools/build_site.py` on main; the legacy gh-pages branch is no longer used for deployment. The site generator marks chapters 3–10 as outlines until they are developed into student workbooks.
+Edit `site/index.html`, `site/style.css`, or `tools/build_site.py` on main; the legacy gh-pages branch is no longer used for deployment. The site generator marks chapters 4–10 as outlines until they are developed into student workbooks.
 
 ### Short worksheet path
 
-Use `make worksheet1` or `make worksheet2` to build three one-page mini-lessons for each completed lesson. The full illustrated chapter remains available separately for reference and enrichment. The website presents the worksheet as the primary student activity, with the chapter available as an optional supplement.
+Use `make worksheet1`, `make worksheet2`, or `make worksheet3` to build short one-page mini-lessons. Lesson 3 has four sheets. The full illustrated chapter remains available separately for reference and enrichment. The website presents the worksheet as the primary student activity, with the chapter available as an optional supplement.

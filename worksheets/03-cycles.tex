@@ -1,0 +1,112 @@
+\documentclass[12pt,oneside,letterpaper]{book}
+\usepackage{style/book}
+\usepackage{style/workbook}
+\usepackage{style/turns}
+\usepackage{style/cycles}
+\geometry{margin=.72in,headheight=15pt,headsep=12pt,footskip=24pt}
+\fancyhead[L]{\small\sffamily Cube mathematics}
+\fancyhead[R]{\small\sffamily Lesson 3}
+\newcommand{\sheettitle}[3]{%
+ {\small\bfseries\color{cubeGreen}WORKSHEET #1 \hfill About 10 minutes}\par
+ {\fontsize{29}{34}\selectfont\bfseries\color{cubeBlue}#2}\par
+ \vspace{4pt}Name: \blank[6cm] \hfill Date: \blank[3cm]\par
+ \medskip\textbf{Today's discovery:} #3\par\medskip}
+\newcommand{\activity}[2]{\par\bigskip{\large\bfseries\color{cubeGreen}#1. #2}\par\smallskip}
+\begin{document}
+\sheettitle{3A}{Round and round}{The same move can bring everything back home.}
+Look straight at the right face. Put a removable marker on its upper-left corner. Make one clockwise right-face turn at a time (R).
+\begin{center}
+\begin{tabular}{cccc}
+\markergrid{0}&\markergrid{1}&\markergrid{2}&\markergrid{3}\\
+Start&1 turn&2 turns&3 turns
+\end{tabular}
+\end{center}
+\activity{1}{Make one more turn}
+Draw the marker after the fourth turn.
+\begin{center}
+\begin{tikzpicture}[scale=.82]\facegrid{0}{0}{stGray}\end{tikzpicture}
+\end{center}
+Is the entire cube back to its starting state? \quad YES \quad NO
+\activity{2}{Follow the circle}
+\begin{minipage}{.42\linewidth}\centering\cyclemap\end{minipage}
+\hfill\begin{minipage}{.54\linewidth}
+Start at 0. Move one arrow per R turn.\par\medskip
+After 5 turns: \blank[1.2cm]\par
+After 8 turns: \blank[1.2cm]\par
+After 11 turns: \blank[1.2cm]
+\end{minipage}
+\activity{3}{Try half turns}
+Do R2 twice. Did the cube return to its start? \quad YES \quad NO
+\workbox{Remember}{Four R turns have the same effect as doing nothing. Mathematicians call this effect I, the identity.}
+\clearpage
+\sheettitle{3B}{The giant-turn shortcut}{Only the extra turns matter after a complete cycle.}
+Four right-face quarter turns return the cube to its start. Cross out each group of four.
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\foreach \i in {0,...,10}{\node[draw=cubeGray,rounded corners,minimum size=.74cm] at (\i,0){R};}
+\end{tikzpicture}
+\end{center}
+How many are left? \blank[1.2cm]
+\activity{1}{Use division}
+Here is an example: $13=3\times4+1$. That means 13 R turns have the effect of 1 R turn.
+\begin{center}
+\cyclemap
+\end{center}
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{c|c|c}
+R turns & Whole groups of four & Extra turns\\\midrule
+9 & \blank[2cm] & \blank[2cm]\\
+18 & \blank[2cm] & \blank[2cm]\\
+27 & \blank[2cm] & \blank[2cm]\\
+100 & \blank[2cm] & \blank[2cm]
+\end{tabular}
+\end{center}
+\activity{2}{A million turns!}
+If you did a million R turns, how many extra turns would remain?
+\worklines{1}
+\workbox{Remember}{Divide by four and use the remainder. This shortcut is called modulo four.}
+\clearpage
+\sheettitle{3C}{Make a white daisy}{The white edges can park around yellow.}
+Keep yellow up, white down. Ignore corners. Find white edges, one at a time.
+\begin{center}
+\begin{minipage}{.38\linewidth}\centering\daisyMixed\end{minipage}
+\begin{minipage}{.58\linewidth}
+Your goal: four white petals around yellow. Gray squares can be any color.\par
+Before a side turn lifts an edge, turn U until its landing spot is free of a white petal. Read turns clockwise viewed directly at the named face.
+\end{minipage}
+\end{center}
+\activity{1}{White on the bottom}
+Hold the edge's other sticker at the front. Make room above F; turn F2.
+\activity{2}{White on a side}
+Keeping yellow up, turn the whole cube until the white sticker faces you. Find W in the pictures (gray squares can be any color).
+\begin{center}
+\renewcommand{\arraystretch}{1.04}
+\petaltable
+\end{center}
+\activity{3}{Count your petals}
+\begin{center}
+$\square$ 1\qquad$\square$ 2\qquad$\square$ 3\qquad$\square$ 4
+\end{center}
+\clearpage
+\sheettitle{3D}{Send the petals home}{A white edge must match two centers.}
+Start with a white daisy around yellow. Look at the side color of any white petal.
+\activity{1}{Match}
+Turn U until that side sticker matches the center below it.
+\begin{center}
+\daisyMixed\quad$\longrightarrow$\quad\daisyAligned
+\end{center}
+{\small Big outside squares are the edge side stickers. Small outside squares are the side centers. Match just one petal at a time. Gray squares can be any color.}
+\activity{2}{Flip it home}
+Hold the matched side facing you. Turn that face halfway around (F2). The white edge goes to the bottom. Repeat with the other petals; do not turn D.
+\begin{center}
+\crossFirst\quad$\longrightarrow$\quad\crossFinished\par
+\small Looking up at the bottom: one home edge, then four.
+\end{center}
+\activity{3}{Check your cross}
+\begin{center}
+$\square$ Four white edges around the white center.\par
+$\square$ Every side edge color matches its center.
+\end{center}
+\workbox{You did it!}{You have solved the white cross. Keep white on the bottom for Lesson 4.}
+\end{document}

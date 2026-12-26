@@ -36,11 +36,11 @@ def extract(start, end, name):
     assert len(PdfReader(dest / 'pdf' / name).pages) == end - start
 
 shutil.copyfile(root / 'book.pdf', dest / 'pdf/book.pdf')
-for i in (1, 2):
+for i in (1, 2, 3):
     for kind in ('lesson', 'worksheet'):
         name = f'{kind}-{i:02}.pdf'
         shutil.copyfile(root / name, dest / 'pdf' / name)
-for i in range(3, 11):
+for i in range(4, 11):
     extract(starts[i-1], starts[i], f'lesson-{i:02}.pdf')
 extract(starts[10], starts[11], 'parent-guide.pdf')
 topics = [
@@ -57,7 +57,7 @@ topics = [
 ]
 cards = []
 for i, (title, topic) in enumerate(zip(titles, topics), 1):
-    if i in (1, 2):
+    if i in (1, 2, 3):
         pages = len(PdfReader(dest / f"pdf/worksheet-{i:02}.pdf").pages)
         cards.append(f'''<article class="lesson ready">
           <span class="num">{i:02}</span><div><h3>{escape(title.split(': ',1)[1])}</h3>
