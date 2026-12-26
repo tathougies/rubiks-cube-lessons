@@ -1,0 +1,30 @@
+{
+  "white-corner-trigger": {
+    "moves": "R U R' U'",
+    "notes": "Front-right corner trigger; context-dependent insertion"
+  },
+  "middle-right": {
+    "moves": "U R U' R' U' F' U F",
+    "notes": "No-yellow edge to right"
+  },
+  "middle-left": {
+    "moves": "U' L' U L U F U' F'",
+    "notes": "No-yellow edge to left"
+  },
+  "yellow-cross": {
+    "moves": "F R U R' U' F'",
+    "notes": "Edge orientation"
+  },
+  "yellow-edges": {
+    "moves": "R U R' U R U2 R' U",
+    "notes": "Edge positions, convention to validate"
+  },
+  "yellow-corners": {
+    "moves": "U R U' L' U R' U' L",
+    "notes": "Corner positions"
+  },
+  "corner-twist": {
+    "moves": "R' D' R D",
+    "notes": "Orient last-layer corner by repeated complete units"
+  }
+}

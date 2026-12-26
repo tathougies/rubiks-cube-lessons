@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/book}[2026/12/26 Cube textbook design]
+\RequirePackage[margin=0.86in]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{fontspec}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{hyperref}
+\definecolor{cubeBlue}{HTML}{204A73}
+\definecolor{cubeGreen}{HTML}{167A54}
+\definecolor{cubeGray}{HTML}{4A5568}
+\hypersetup{colorlinks=true,linkcolor=cubeBlue,urlcolor=cubeBlue}
+\setmainfont{Latin Modern Sans}
+\setsansfont{Latin Modern Sans}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{cubeBlue}\Huge}{\chaptertitlename\ \thechapter}{12pt}{}
+\titleformat{\section}{\sffamily\bfseries\color{cubeGreen}\Large}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{cubeBlue}\large}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=3pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily The Mathematics of the Rubik's Cube}
+\fancyhead[R]{\small\sffamily Outline Edition}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\lessonbreak}{\clearpage}
+\providecommand{\real}[1]{#1}
+\RequirePackage{calc}

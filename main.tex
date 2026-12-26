@@ -1,0 +1,33 @@
+\documentclass[11pt,oneside]{book}
+\usepackage{style/book}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\sffamily\Huge\bfseries The Mathematics of the Rubik's Cube\par}
+\vspace{0.8cm}
+{\Large Ten lessons in patterns, permutations, symmetry, and group theory\par}
+\vspace{2cm}
+{\Large A mathematical adventure for an advanced elementary learner\par}
+\vfill
+{\large Detailed outline edition --- 2026\par}
+\vspace{0.8cm}
+\end{titlepage}
+\chapter*{A note on this edition}
+This is the detailed curriculum and workbook-outline edition. It establishes lesson sequencing, classroom experiments, exercises, and a parent guide. It is not yet the fully illustrated student textbook. The parent guide appears at the end of the book.
+\tableofcontents
+\mainmatter
+\input{build/chapters/01-geometry.tex}
+\input{build/chapters/02-notation.tex}
+\input{build/chapters/03-cycles.tex}
+\input{build/chapters/04-inverses.tex}
+\input{build/chapters/05-groups.tex}
+\input{build/chapters/06-permutations.tex}
+\input{build/chapters/07-order.tex}
+\input{build/chapters/08-commutators.tex}
+\input{build/chapters/09-invariants.tex}
+\input{build/chapters/10-counting.tex}
+\appendix
+\input{build/parent-guide.tex}
+\end{document}

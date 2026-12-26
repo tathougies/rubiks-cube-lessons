@@ -1,0 +1,117 @@
+# Parent's Teaching Guide
+
+**This guide is deliberately printed after all ten student lessons.** Read it before teaching, then keep the student workbook separate when possible.
+
+## Teaching stance
+
+This course is designed for a child who can already work with fractions, long division, factors and multiplication. The hard part is translating abstract actions into physical intuition. Use **predict → experiment → observe → explain → generalize → prove**. Ask one question at a time and let the child handle the cube. The goal is conceptual ownership and an independent solve, not finishing each lesson in one sitting.
+
+Make room for productive struggle. If a turn sequence is being executed inaccurately, return to Lesson 2 notation before reteaching a longer solving algorithm. Encourage a physical reference orientation: white on bottom, yellow on top, and a consistent front face.
+
+## Preparation and equipment
+
+- A smooth, standard 3×3 cube, preferably stickerless and not overly stiff.
+- A second solved cube for demonstrations, or a photographed starting state.
+- Numbered cards, graph paper, colored pencils, a notebook and a timer.
+- Print a face-turn reference and algorithm card; let the student use it during the final examination.
+- Optional: masking tape to mark a “front” direction on the table.
+
+## Session format (45–60 minutes)
+
+1. **Mystery and prediction (5 minutes):** what do you think will happen, and why?
+2. **Physical experiment (10–15 minutes):** let the student test, repeat, and record.
+3. **Name the mathematics (10 minutes):** introduce notation only after the experiment.
+4. **Workbook exercises (10–15 minutes):** mix computation and explanation.
+5. **Cube-solving phase (10–15 minutes):** learn just one new milestone.
+6. **Reflection (3 minutes):** one question, one observation and one next hypothesis.
+
+## What to assess at every stage
+
+Ask the child to (1) identify the goal, (2) explain what will move, (3) predict whether solved work will be preserved after the *whole* algorithm, and (4) check the result. Discourage relying exclusively on the visible top face; a white cross only counts when the side colors align with their centers.
+
+## Lesson-by-lesson parent notes
+
+### 1 — Pieces, not stickers
+
+**Watch for:** confusing the geometric edges of a cube with two-sticker edge *pieces*. Distinguish those two uses explicitly. **Answers:** corners are 8/26 = 4/13 of visible pieces; corner stickers = 24; edge stickers = 24; legal turns never change a piece’s identity.
+
+### 2 — Notation
+
+**Watch for:** clockwise when viewing B or D from the wrong direction; moving the entire cube mid-algorithm. **Answers:** “up counterclockwise, right twice” = U' R2; `(R2 U)3` represents 9 quarter-turns if a half-turn counts as two quarter-turns.
+
+### 3 — Identity and white cross
+
+**Watch for:** accepting a white cross with mismatched side colors. **Answers:** R9 = R, R27 = R3, R100 = I, R1001 = R; R2 has order 2. Model the daisy as a convenient method, not an algebraic necessity.
+
+### 4 — Inverses and first-layer corners
+
+**Watch for:** reverse moves without reversing the order; using the wrong top-front-right slot. **Answers:** `(R U F)^{-1} = F' U' R'`; `R R' U U' = I`. The corner-insertion algorithm may require a setup and multiple repeats; verify placement after each complete sequence.
+
+### 5 — Group axioms and middle-layer edges
+
+**Watch for:** treating group operation as ordinary numerical multiplication; executing a left-insertion move with the wrong edge in the top. **Answers:** opposite face turns commute, adjacent face turns generally do not; subtraction on whole numbers is not a group operation with inverses and closure as required. A group needs closure, associativity, identity and inverses, but not commutativity.
+
+### 6 — Permutations and yellow cross
+
+**Watch for:** conflating sticker orientation with piece position. **Answers:** 4! = 24; a four-cycle takes three swaps; the yellow cross can be oriented but still permuted incorrectly. Ensure line and L cases are held correctly.
+
+### 7 — Order and yellow edges
+
+**Watch for:** using lcm of position cycles as the *entire* cube-algorithm order when twists and flips also occur. **Answers:** lcm(6,8) = 24, lcm(9,12) = 36, and `(1 2)(3 4 5)` has order 6. Check two or four yellow-edge matches only after a U adjustment. The edge permutation algorithm's orientation conventions should be verified against cube-state diagrams before final textbook publication.
+
+### 8 — Commutators and corner positions
+
+**Watch for:** confusing “correct position” with “yellow faces up.” **Answers:** `(A B A^{-1})^{-1} = A B^{-1} A^{-1}` under the left-to-right sequence convention; if A and B commute, `A B A^{-1} B^{-1} = I`. Recheck how the physical cube is held at each repetition.
+
+### 9 — Invariants and final twists
+
+**Watch for:** trying to repair the apparently scrambled bottom layers midway through final corner orientation. **Answers:** one flipped edge alone: impossible; two flipped edges: not forbidden by edge-flip parity; twists 1+2 = 0 mod 3; two edges swapped alone: impossible. Repeat the **entire** R' D' R D unit until the target corner is yellow-up, turn only U between targets, and never lose the original cube orientation.
+
+### 10 — Counting and final solve
+
+**Watch for:** confusing “reachable” with “arbitrary sticker arrangement.” **Answers:** factor 1/2 enforces parity agreement between corner and edge permutations; the last corner twist is fixed by the mod-3 constraint. The number of reachable states is **43,252,003,274,489,856,000**. “20 moves” uses the face-turn metric (any 180° face turn counts as one).
+
+## Cube-solving algorithm quick reference
+
+| Stage | Algorithm | Orientation / use |
+|---|---|---|
+| White cross | Daisy → color-match → 180° turn | White bottom after the stage |
+| White corners | `R U R' U'` | Work at upper-front-right; repeat or set up |
+| Middle edge to right | `U R U' R' U' F' U F` | Edge without yellow, aligned at front |
+| Middle edge to left | `U' L' U L U F U' F'` | Edge without yellow, aligned at front |
+| Yellow cross | `F R U R' U' F'` | Line horizontal or L at top-left |
+| Yellow edge positions | `R U R' U R U2 R' U` | Adjacent matching edges at back/right |
+| Yellow corner positions | `U R U' L' U R' U' L` | Correctly positioned corner at upper-front-right |
+| Yellow corner orientation | `R' D' R D` | Repeat complete units; only U between corners |
+
+**Important:** The table is a teaching reference, not a machine-verified solver. Before creating final instructional diagrams, test every stage against a cube simulator and explicitly document the starting configuration for each algorithm.
+
+## Recovery and debugging
+
+- **White cross is white but wrong:** side-color mismatch. Match every white edge's other sticker with the appropriate center before declaring completion.
+- **Middle layer seems impossible:** a needed non-yellow edge may be stuck in the wrong middle-layer slot. Eject it with the appropriate insertion algorithm and then reinsert it correctly.
+- **Yellow cross algorithm seems to break the shape:** check front/top, re-examine L and line orientation, and perform complete algorithms before reassessing.
+- **Last step looks scrambled:** this is expected temporarily. Do not rotate the cube; use only U turns to bring a new top corner to upper-front-right and repeat full four-turn units.
+- **No progress after multiple tries:** return to a verified starting state and check notation rather than multiplying random algorithms.
+
+## Assessment rubric
+
+**Emerging:** executes most moves with assistance and recognizes the three cubie types.
+
+**Developing:** describes inverses, cycles, and why the order of moves matters; solves early layers with a reference.
+
+**Independent:** solves an unfamiliar scramble with a reference, identifies positions versus orientations, and explains two invariants informally.
+
+**Extension:** builds a new algorithm, determines its order experimentally, explains inverse order, and justifies the number of legal cube states with the counting formula.
+
+## Extension projects
+
+- Build a Python cube simulator and verify the inverse of every taught algorithm.
+- Count all 24 orientations of an ordinary cube in space.
+- Compare a 2×2 cube with a 3×3, identifying which group properties are preserved.
+- Ask whether a shortest solution can always be found by trying all possibilities; discuss computational search and proofs of optimality.
+- Explore how a sequence preserving the first layer can be described as a subgroup action.
+
+## Editorial and mathematical quality gate
+
+Before presenting the finished textbook as self-contained: verify every algorithm with explicit source and target cube states, create vector diagrams from the simulator, check the yellow-edge and yellow-corner setup cases, provide a full exercise solutions appendix, and test independently solving scrambles from a variety of states. The current volume is a detailed **outline** rather than a polished textbook.
