@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/workbook}[2026/12/26 Student workbook components]
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\definecolor{stWhite}{HTML}{FFFFFF}
+\definecolor{stYellow}{HTML}{F9D54A}
+\definecolor{stGreen}{HTML}{43AB70}
+\definecolor{stBlue}{HTML}{478CD6}
+\definecolor{stRed}{HTML}{DB524C}
+\definecolor{stOrange}{HTML}{F49942}
+\definecolor{stGray}{HTML}{E8EDF1}
+\newcommand{\worklines}[1]{\par\vspace{3pt}\foreach \n in {1,...,#1}{\noindent\textcolor{cubeGray!45}{\rule{\linewidth}{0.45pt}}\par\vspace{9pt}}}
+\newcommand{\blank}[1][1cm]{\makebox[#1]{\hrulefill}}
+\newcommand{\workbox}[2]{\par\medskip\noindent\fcolorbox{cubeBlue!25}{cubeBlue!5}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\textbf{\color{cubeBlue}#1}\par #2\end{minipage}}\par\medskip}
+\newcommand{\pageactivity}[1]{\par\medskip{\large\bfseries\color{cubeGreen}#1}\par}
+\newcommand{\facegrid}[3]{% x, y, color
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\filldraw[fill=#3,draw=cubeGray,line width=.65pt,rounded corners=.8pt] (\i+.035,\j+.035) rectangle (\i+.965,\j+.965);}}
+  \end{scope}}
+% Orthographic diagram: front green, right red, top yellow.
+% The arrangement is a solved reference cube, with 3x3 cells on each face.
+\newcommand{\solvedcube}{\begin{tikzpicture}[x={(.68cm,-.30cm)},y={(.68cm,.30cm)},z={(0cm,.78cm)},line join=round,line width=.8pt]
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+\filldraw[fill=stGreen,draw=cubeGray] (\i,0,\j)--(\i+1,0,\j)--(\i+1,0,\j+1)--(\i,0,\j+1)--cycle;
+\filldraw[fill=stRed,draw=cubeGray] (3,\i,\j)--(3,\i+1,\j)--(3,\i+1,\j+1)--(3,\i,\j+1)--cycle;
+\filldraw[fill=stYellow,draw=cubeGray] (\i,\j,3)--(\i+1,\j,3)--(\i+1,\j+1,3)--(\i,\j+1,3)--cycle;}}
+\end{tikzpicture}}
+\newcommand{\piecediagram}[3]{\begin{tikzpicture}[x={(.86cm,-.39cm)},y={(.86cm,.39cm)},z={(0cm,.96cm)},line join=round,draw=cubeGray,thick]
+\filldraw[fill=#1] (0,0,0)--(1,0,0)--(1,0,1)--(0,0,1)--cycle;
+\filldraw[fill=#2] (1,0,0)--(1,1,0)--(1,1,1)--(1,0,1)--cycle;
+\filldraw[fill=#3] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+\end{tikzpicture}}

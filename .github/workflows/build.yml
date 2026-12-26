@@ -19,10 +19,12 @@ jobs:
       - name: Validate manuscript structure
         run: make check
       - name: Compile PDF
-        run: make book
+        run: make book lesson1
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
           name: rubiks-cube-book
-          path: book.pdf
+          path: |
+            book.pdf
+            lesson-01.pdf
           if-no-files-found: error

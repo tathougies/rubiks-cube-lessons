@@ -1,5 +1,6 @@
 /build/
 /book.pdf
+/lesson-01.pdf
 *.aux
 *.log
 *.fls

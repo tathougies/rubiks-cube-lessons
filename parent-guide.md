@@ -33,7 +33,17 @@ Ask the child to (1) identify the goal, (2) explain what will move, (3) predict 
 
 ### 1 — Pieces, not stickers
 
-**Watch for:** confusing the geometric edges of a cube with two-sticker edge *pieces*. Distinguish those two uses explicitly. **Answers:** corners are 8/26 = 4/13 of visible pieces; corner stickers = 24; edge stickers = 24; legal turns never change a piece’s identity.
+**Preparation:** Choose a standard 3×3, colored pencils and a spare cube if available. Use a 45–60 minute session or split the workbook into two shorter sessions. Read the student's predictions before giving answers; ask her to point physically to a piece's home.
+
+**Geometry and inventory:** 6 geometric faces, 12 edges, 8 vertices, 9 stickers per face, 54 total. The visible pieces are 6 centers, 12 edges, 8 corners = 26. The sticker inventory is 6, 24, 24 = 54. The layer diagram distinguishes piece families by position in a conceptual solid cube, not the cube's sticker colors. For the net, accept any consistent color scheme matching her own cube. For a typical cube yellow is opposite white, green opposite blue, and red opposite orange.
+
+**Address and motion:** A piece is home if it occupies the location bounded by the centers with its colors, even if its stickers face incorrectly. The top clockwise turn carries front-right to front-left as viewed from above; a tracked yellow sticker on top remains up in this example. On a side turn, the result depends on which piece and the turn direction. Centers are fixed relative to each other under outer face turns. Gray surfaces on isolated pieces are unstickered schematic surfaces.
+
+**Workbook answers:** (1) 8/26 = 4/13. (2) 24/54 = 4/9. (3) No: an edge has two stickers and cannot acquire a third by a face turn. (4) No: the non-yellow stickers might not match their side centers. Have the student inspect side colors to demonstrate this.
+
+**Challenge:** 4×4: 64 − 8 = 56 visible little cubes; 5×5: 125 − 27 = 98. In the solid-cube model the general expression is n³ − (n−2)³ for $n\geq 2$. This counts exterior positions, not internal mechanical components of a twisty puzzle.
+
+**Milestone:** She can correctly identify arbitrary cubies and locate their homes without a solution algorithm. If this is challenging, use a solved second cube and match its pieces to the scrambled cube by color sets. Do not advance to memorizing turns until she reliably distinguishes a piece from its current location.
 
 ### 2 — Notation
 

@@ -2,7 +2,7 @@
 
 Ten lessons in patterns, permutations, symmetry, and group theory, aimed at a mathematically curious second- or third-grader who knows fractions, long division, and factorization. The practical goal is to solve a standard 3×3 cube by the end.
 
-**Status: outline edition.** This repository contains detailed, teachable chapter outlines and a parent guide, **not yet** the finished prose-and-illustrations textbook. The Markdown is the canonical curriculum source; the LaTeX book is generated from it.
+**Status: workbook in development.** Lesson 1 is a finished student-facing chapter; lessons 2–10 remain detailed, teachable outlines. The Markdown is the canonical curriculum source; the LaTeX book is generated from it.
 
 ## Build
 
@@ -36,3 +36,7 @@ On every push or pull request, GitHub Actions runs checks, compiles `book.pdf`, 
 ## Correctness notes
 
 The beginner-method algorithms in this outline are conventional but depend on consistent viewing orientation. Each algorithm needs a verified, diagrammed execution case before this becomes a standalone child-facing textbook. `tools/check.py` validates structural information, not full cube group behavior. A simulator with orientation conventions and property-based tests is a planned next milestone.
+
+## Student workbook chapters
+
+Lesson 1 is now written for the child, with vector diagrams, physical experiments, answer space, and a corresponding parent answer key. Use `make lesson1` for the standalone printable chapter. The remaining lessons are outline drafts. The Actions artifact includes both PDFs.

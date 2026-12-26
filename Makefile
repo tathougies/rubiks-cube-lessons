@@ -17,9 +17,14 @@ build/parent-guide.tex: parent-guide.md
 	mkdir -p build
 	$(PANDOC) --from=markdown-auto_identifiers --to=latex --top-level-division=chapter -o $@ $<
 
-book: check $(CONVERTED) build/parent-guide.tex main.tex style/book.sty
+book: check $(CONVERTED) build/parent-guide.tex main.tex style/book.sty style/workbook.sty
 	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build main.tex
 	cp build/main.pdf book.pdf
 
 clean:
-	rm -rf build book.pdf
+	rm -rf build book.pdf lesson-01.pdf
+
+.PHONY: lesson1
+lesson1: build/chapters/01-geometry.tex lesson-01.tex style/book.sty style/workbook.sty
+	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build lesson-01.tex
+	cp build/lesson-01.pdf lesson-01.pdf
