@@ -77,7 +77,15 @@ Ask the child to (1) identify the goal, (2) explain what will move, (3) predict 
 
 ### 4 — Inverses and first-layer corners
 
-**Watch for:** reverse moves without reversing the order; using the wrong top-front-right slot. **Answers:** `(R U F)^{-1} = F' U' R'`; `R R' U U' = I`. The corner-insertion algorithm may require a setup and multiple repeats; verify placement after each complete sequence.
+**Short worksheet path:** 4A undoes single moves; 4B reverses a sequence and cancels adjacent inverse pairs; 4C locates and parks the white corner; 4D inserts it and checks the first layer. The practical sheets may take more than one sitting.
+
+**Worksheet answers:** 4A: 7, 3; U', F, R2, L'; yes. 4B: yes; R F2 U'; nothing remains (I). 4C/4D: accept valid home colors, and physically check the first layer.
+
+**Full chapter answers:** (1) F' U' R'. (2) I. (3) Shoes were the last thing put on. (4) Its three stickers are not facing their matching centers; the piece is positioned but not oriented. The four-move challenge answers depend on the chosen list. Invert each move and reverse the order; half turns are self-inverse. For the chapter's undo-code activity, L' R F2 U'. For R U R' versus U, use a solved cube and compare the two outcomes; adjacent inverse cancellation does not apply across U.
+
+**Corner coaching:** Keep yellow up and white down. For any white corner trapped in the bottom but not solved, hold its current bottom slot at front-right and do R U R' U' once to eject it to UFR. Then regrip so the corner's true home is at DFR and use U turns to place it at UFR. Repeat the complete R U R' U' pattern with the same grip, checking after each unit and stopping as soon as solved. From UFR, the example needs 1, 3, or 5 repeats respectively when white faces right, up, or front. Do not turn U separately or regrip during the repeats. The white cross and other solved bottom corners are restored after each complete unit, though individual moves can temporarily disrupt them. Clockwise is viewed head-on at the named face. The diagrams are generated from actual legal cube states and mask unrelated stickers. The procedure is tested on 300 deterministic scrambles, covering all 24 oriented corner locations, including cross and previously solved corner preservation.
+
+**Milestone:** White down, all nine white stickers and all four side bottom rows correctly matched. Ask her to show the difference between a twisted corner and a misplaced corner.
 
 ### 5 — Group axioms and middle-layer edges
 
@@ -108,7 +116,7 @@ Ask the child to (1) identify the goal, (2) explain what will move, (3) predict 
 | Stage | Algorithm | Orientation / use |
 |---|---|---|
 | White cross | Daisy → color-match → 180° turn | White bottom after the stage |
-| White corners | `R U R' U'` | Work at upper-front-right; repeat or set up |
+| White corners | `R U R' U'` | Park at UFR above home DFR; repeat complete units; eject trapped corners first |
 | Middle edge to right | `U R U' R' U' F' U F` | Edge without yellow, aligned at front |
 | Middle edge to left | `U' L' U L U F U' F'` | Edge without yellow, aligned at front |
 | Yellow cross | `F R U R' U' F'` | Line horizontal or L at top-left |

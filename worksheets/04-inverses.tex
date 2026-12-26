@@ -1,0 +1,99 @@
+\documentclass[12pt,oneside,letterpaper]{book}
+\usepackage{style/book}
+\usepackage{style/workbook}
+\usepackage{style/turns}
+\usepackage{style/inverses}
+\geometry{margin=.72in,headheight=15pt,headsep=12pt,footskip=24pt}
+\fancyhead[L]{\small\sffamily Cube mathematics}
+\fancyhead[R]{\small\sffamily Lesson 4}
+\newcommand{\sheettitle}[3]{%
+ {\small\bfseries\color{cubeGreen}WORKSHEET #1 \hfill About 10 minutes}\par
+ {\fontsize{29}{34}\selectfont\bfseries\color{cubeBlue}#2}\par
+ \vspace{4pt}Name: \blank[6cm] \hfill Date: \blank[3cm]\par
+ \medskip\textbf{Today's discovery:} #3\par\medskip}
+\newcommand{\activity}[2]{\par\bigskip{\large\bfseries\color{cubeGreen}#1. #2}\par\smallskip}
+\begin{document}
+\sheettitle{4A}{The magic undo button}{Every cube move has an opposite move.}
+Try one R turn. Then turn the same face back with R'. Always look directly at the named face to decide clockwise.
+\begin{center}
+\raisebox{-.5\height}{\turnface{R}{0}}\quad$+$\quad\raisebox{-.5\height}{\turnface{R}{180}}\quad$=$\quad\raisebox{-.5\height}{\movecard{I}}
+\end{center}
+\activity{1}{Undo the math}
+$12+7=19$ \hfill $19-\blank=12$\par\medskip
+$5\times3=15$ \hfill $15\div\blank=5$
+\activity{2}{Find each inverse}
+Write the move that undoes each one. Try it on your cube.
+\begin{center}
+\begin{tabular}{cccc}
+\movecard{U}&\movecard{F'}&\movecard{R2}&\movecard{L}\\[7pt]
+\blank[1.7cm]&\blank[1.7cm]&\blank[1.7cm]&\blank[1.7cm]
+\end{tabular}
+\end{center}
+\activity{3}{A half-turn trick}
+Do U2. Now do U2 again. Is the cube back where it started? \quad YES \quad NO
+\worklines{1}
+\workbox{Remember}{An inverse undoes a move. A half turn is its own inverse!}
+\clearpage
+\sheettitle{4B}{Undo a whole list}{Undo the last move first.}
+\undoexample
+To undo a list of turns, read it backwards and replace each move with its inverse. Keep the same front and top.
+\activity{1}{Test the magic}
+Try R U F. Then do F' U' R'. Did everything return to the starting state? \quad YES \quad NO
+\activity{2}{Write the undo code}
+\begin{center}
+\begin{tabular}{ccc}
+\movecard{U}&\movecard{F2}&\movecard{R'}\\[6pt]
+\movecard{\phantom{R}}&\movecard{\phantom{R}}&\movecard{\phantom{R}}
+\end{tabular}
+\end{center}
+\activity{3}{Cross out inverse pairs}
+Cross out neighboring moves that undo each other. Keep going.
+\begin{center}
+\movecard{R}\quad\movecard{U}\quad\movecard{U'}\quad\movecard{R'}
+\end{center}
+What is left? \blank[3cm]
+\workbox{Remember}{Reverse the order AND change each move to its inverse. Don't cancel moves separated by other moves.}
+\clearpage
+\sheettitle{4C}{Find the corner's home}{A corner has three colors and one home.}
+Put yellow up and your finished white cross down. Find a white corner.
+\begin{center}
+\raisebox{-.5\height}{\piecediagram{stGreen}{stRed}{stWhite}}\qquad\cornerHome
+\end{center}
+{\small The white-green-red corner belongs where those centers meet. Its white sticker points down when solved. Gray squares hide other stickers.}
+\activity{1}{Find its address}
+Write the two other colors of a white corner on your cube. \blank[2cm]\quad\blank[2cm]\par
+Point to where their centers meet the white face.
+\activity{2}{Is it stuck below?}
+If the corner is already solved, choose another. If it is in a wrong or twisted bottom slot, hold that slot at bottom-front-right. Do all four moves once to bring it up. Keep yellow up.
+\cornerpattern
+\activity{3}{Park it upstairs}
+Turn the whole cube sideways so its HOME is bottom-front-right. Turn just U until the corner sits directly above that home.
+\begin{center}
+\cornerFront\quad$\longrightarrow$\quad\cornerHome\par
+\small Park above the home\qquad Goal
+\end{center}
+\workbox{Ready?}{Don't change the front or right once the corner is parked. Next, we'll send it home.}
+\clearpage
+\sheettitle{4D}{Send the corner home}{One four-move pattern solves all three twists.}
+Start with a white corner parked directly above its home at top-front-right, yellow up.
+\cornerpattern
+Do all four moves, clockwise as viewed directly at each named face (prime means the opposite).
+\begin{center}
+\scalebox{.92}{\cornercases}
+\end{center}
+{\small Your colors may differ. You don't need to memorize the numbers. Just check after each complete pattern.}
+\activity{1}{Repeat and check}
+Repeat the same four moves without changing the front or top. Stop when the corner is solved: white down, its two side colors matching the centers.
+\activity{2}{Solve the other corners}
+For each unsolved corner, use sheet 4C to park it, then repeat the four moves.
+\begin{center}
+$\square$ 1\qquad$\square$ 2\qquad$\square$ 3\qquad$\square$ 4
+\end{center}
+\activity{3}{Check the whole layer}
+\begin{minipage}{.34\linewidth}\centering\layerDone\end{minipage}
+\hfill\begin{minipage}{.62\linewidth}
+$\square$ White face solved on bottom.\par
+$\square$ Bottom row of each side matches its center.
+\end{minipage}
+\workbox{You did it!}{Your first layer is solved. Keep white down for Lesson 5.}
+\end{document}

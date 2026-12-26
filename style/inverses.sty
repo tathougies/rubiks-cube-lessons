@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/inverses}[2026/12/26 Inverse and corner diagrams]
+\input{build/corner-diagrams.tex}
+\newcommand{\cornerpattern}{\begin{center}
+\begin{tabular}{cccc}
+\movecard{R}&\movecard{U}&\movecard{R'}&\movecard{U'}\\
+Right & Up & Right back & Up back
+\end{tabular}
+\end{center}}
+\newcommand{\undoexample}{\begin{center}
+\begin{tikzpicture}[x=2cm,y=1.4cm]
+\foreach \i/\a/\b in {0/R/R',1/U/U',2/F/F'}{
+ \node[draw=cubeBlue,fill=cubeBlue!5,minimum width=1.3cm,minimum height=9mm,font=\large\bfseries] at (\i,1){\a};
+ \node[draw=cubeGreen,fill=cubeGreen!5,minimum width=1.3cm,minimum height=9mm,font=\large\bfseries] at (2-\i,0){\b};}
+\draw[cubeGray!65,-{Stealth}] (0,.77)--(2,.23);
+\draw[cubeGray!65,-{Stealth}] (1,.77)--(1,.23);
+\draw[cubeGray!65,-{Stealth}] (2,.77)--(0,.23);
+\node[anchor=east,font=\bfseries] at (-.5,1){Do};
+\node[anchor=east,font=\bfseries] at (-.5,0){Undo};
+\draw[cubeBlue,thick,-{Stealth}] (.42,1)--(.58,1);
+\draw[cubeBlue,thick,-{Stealth}] (1.42,1)--(1.58,1);
+\draw[cubeGreen,thick,-{Stealth}] (.42,0)--(.58,0);
+\draw[cubeGreen,thick,-{Stealth}] (1.42,0)--(1.58,0);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\cornercases}{\begin{tabular}{ccc}
+\cornerRight&\cornerUp&\cornerFront\\
+White right&White up&White front\\
+1 repeat&3 repeats&5 repeats
+\end{tabular}}

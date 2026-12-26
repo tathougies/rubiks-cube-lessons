@@ -10,6 +10,7 @@ check:
 	python3 tools/check.py
 	python3 tools/test_turns.py
 	python3 tools/cross.py
+	python3 tools/corners.py
 
 build/chapters/%.tex: chapters/%.md
 	mkdir -p build/chapters
@@ -19,7 +20,7 @@ build/parent-guide.tex: parent-guide.md
 	mkdir -p build
 	$(PANDOC) --from=markdown-auto_identifiers --to=latex --top-level-division=chapter -o $@ $<
 
-book: check $(CONVERTED) build/parent-guide.tex main.tex style/book.sty style/workbook.sty style/turns.sty style/cycles.sty build/cross-diagrams.tex
+book: check $(CONVERTED) build/parent-guide.tex main.tex style/book.sty style/workbook.sty style/turns.sty style/cycles.sty style/inverses.sty build/cross-diagrams.tex build/corner-diagrams.tex
 	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build main.tex
 	cp build/main.pdf book.pdf
 
@@ -32,7 +33,7 @@ lesson1: build/chapters/01-geometry.tex lesson-01.tex style/book.sty style/workb
 	cp build/lesson-01.pdf lesson-01.pdf
 
 .PHONY: site
-site: book lesson1 lesson2 lesson3 worksheet1 worksheet2 worksheet3
+site: book lesson1 lesson2 lesson3 lesson4 worksheet1 worksheet2 worksheet3 worksheet4
 	python3 tools/build_site.py
 
 .PHONY: worksheet1
@@ -62,3 +63,15 @@ lesson3: build/chapters/03-cycles.tex lesson-03.tex style/book.sty style/workboo
 worksheet3: worksheets/03-cycles.tex style/book.sty style/workbook.sty style/turns.sty style/cycles.sty build/cross-diagrams.tex
 	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build -jobname=worksheet-03 worksheets/03-cycles.tex
 	cp build/worksheet-03.pdf worksheet-03.pdf
+
+build/corner-diagrams.tex: tools/corners.py tools/cross.py tools/test_turns.py
+	python3 tools/corners.py --generate
+
+.PHONY: lesson4 worksheet4
+lesson4: build/chapters/04-inverses.tex lesson-04.tex style/book.sty style/workbook.sty style/turns.sty style/inverses.sty build/corner-diagrams.tex
+	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build lesson-04.tex
+	cp build/lesson-04.pdf lesson-04.pdf
+
+worksheet4: worksheets/04-inverses.tex style/book.sty style/workbook.sty style/turns.sty style/inverses.sty build/corner-diagrams.tex
+	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build -jobname=worksheet-04 worksheets/04-inverses.tex
+	cp build/worksheet-04.pdf worksheet-04.pdf
