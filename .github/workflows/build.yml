@@ -39,7 +39,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -51,26 +51,6 @@ jobs:
         with:
           name: textbook-site
           path: site-output/
-      - name: Commit generated site to gh-pages
-        shell: bash
-        run: |
-          set -euo pipefail
-          publish="$RUNNER_TEMP/textbook-pages"
-          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
-            git fetch origin gh-pages
-            git worktree add --detach "$publish" FETCH_HEAD
-          else
-            git worktree add --detach "$publish" HEAD
-            git -C "$publish" checkout --orphan gh-pages
-          fi
-          rsync -a --delete --exclude=.git site-output/ "$publish/"
-          git -C "$publish" config user.name "github-actions[bot]"
-          git -C "$publish" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$publish" add -A
-          if ! git -C "$publish" diff --cached --quiet; then
-            git -C "$publish" commit -m "Publish textbook from ${GITHUB_SHA:0:7}"
-          fi
-          git -C "$publish" push origin HEAD:refs/heads/gh-pages
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
@@ -83,3 +63,4 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+

@@ -2,7 +2,7 @@
 """Publish the full book, separate chapter PDFs, parent guide, and static homepage.
 
 The chapter boundaries come from the compiled book's actual PDF bookmarks,
-not hard-coded page numbers. Lesson one uses its larger-print standalone PDF.
+not hard-coded page numbers. Completed lessons use their larger-print standalone PDFs.
 """
 from pathlib import Path
 from html import escape
@@ -36,9 +36,11 @@ def extract(start, end, name):
     assert len(PdfReader(dest / 'pdf' / name).pages) == end - start
 
 shutil.copyfile(root / 'book.pdf', dest / 'pdf/book.pdf')
-shutil.copyfile(root / 'lesson-01.pdf', dest / 'pdf/lesson-01.pdf')
-shutil.copyfile(root / 'worksheet-01.pdf', dest / 'pdf/worksheet-01.pdf')
-for i in range(2, 11):
+for i in (1, 2):
+    for kind in ('lesson', 'worksheet'):
+        name = f'{kind}-{i:02}.pdf'
+        shutil.copyfile(root / name, dest / 'pdf' / name)
+for i in range(3, 11):
     extract(starts[i-1], starts[i], f'lesson-{i:02}.pdf')
 extract(starts[10], starts[11], 'parent-guide.pdf')
 topics = [
@@ -55,12 +57,12 @@ topics = [
 ]
 cards = []
 for i, (title, topic) in enumerate(zip(titles, topics), 1):
-    if i == 1:
-        pages = len(PdfReader(dest / "pdf/worksheet-01.pdf").pages)
+    if i in (1, 2):
+        pages = len(PdfReader(dest / f"pdf/worksheet-{i:02}.pdf").pages)
         cards.append(f'''<article class="lesson ready">
           <span class="num">{i:02}</span><div><h3>{escape(title.split(': ',1)[1])}</h3>
-          <p>{escape(topic)}</p><div class="lesson-links"><a class="tag worksheet-link" href="pdf/worksheet-01.pdf">Print worksheets · {pages} pages ↗</a>
-          <a class="tag" href="pdf/lesson-01.pdf">Full chapter ↗</a></div></div></article>''')
+          <p>{escape(topic)}</p><div class="lesson-links"><a class="tag worksheet-link" href="pdf/worksheet-{i:02}.pdf">Print worksheets · {pages} pages ↗</a>
+          <a class="tag" href="pdf/lesson-{i:02}.pdf">Full chapter ↗</a></div></div></article>''')
     else:
         cards.append(f'''<a class="lesson" href="pdf/lesson-{i:02}.pdf">
           <span class="num">{i:02}</span><div><h3>{escape(title.split(': ',1)[1])}</h3>

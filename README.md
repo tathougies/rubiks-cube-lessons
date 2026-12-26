@@ -2,7 +2,7 @@
 
 Ten lessons in patterns, permutations, symmetry, and group theory, aimed at a mathematically curious second- or third-grader who knows fractions, long division, and factorization. The practical goal is to solve a standard 3×3 cube by the end.
 
-**Status: workbook in development.** Lesson 1 is a finished student-facing chapter; lessons 2–10 remain detailed, teachable outlines. The Markdown is the canonical curriculum source; the LaTeX book is generated from it.
+**Status: workbook in development.** Lessons 1–2 are finished student-facing chapters; lessons 3–10 remain detailed, teachable outlines. The Markdown is the canonical curriculum source; the LaTeX book is generated from it.
 
 ## Build
 
@@ -39,18 +39,18 @@ The beginner-method algorithms in this outline are conventional but depend on co
 
 ## Student workbook chapters
 
-Lesson 1 is now written for the child, with vector diagrams, physical experiments, answer space, and a corresponding parent answer key. Use `make lesson1` for the standalone printable chapter. The remaining lessons are outline drafts. The Actions artifact includes both PDFs.
+Lessons 1 and 2 are now written for the child, with vector diagrams, physical experiments, answer space, and a corresponding parent answer key. Use `make lesson1` and `make lesson2` for the standalone printable chapters. The remaining lessons are outline drafts. The Actions artifact includes all generated PDFs.
 
 ## Website and GitHub Pages
 
-`make site` compiles the book and the standalone student workbook, extracts every chapter and the parent guide as separate PDFs using actual PDF bookmarks, and builds the static website in `site-output/`. Install Python's `pypdf` package in addition to the toolchain above (on Ubuntu: `python3-pypdf`).
+`make site` compiles the book and the standalone student workbooks and worksheets, extracts every chapter and the parent guide as separate PDFs using actual PDF bookmarks, and builds the static website in `site-output/`. Install Python's `pypdf` package in addition to the toolchain above (on Ubuntu: `python3-pypdf`).
 
-On a push to `main`, GitHub Actions builds the site, publishes the generated files to the `gh-pages` branch without rewriting its history, and deploys the same files with GitHub Pages. In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. GitHub does not automatically trigger a branch-source Pages build from pushes made by its own Actions token, so both branch mirroring and the explicit Pages deployment are intentional.
+On a push to `main`, GitHub Actions builds the site, uploads the PDFs as downloadable artifacts, and deploys the static site directly from a Pages artifact. Generated PDFs and site output are not committed to Git. In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
 
 The intended public address is https://tathougies.github.io/rubiks-cube-lessons/ once Pages is enabled and deployed.
 
-Edit `site/index.html`, `site/style.css`, or `tools/build_site.py` on main; never edit generated files on gh-pages directly. The site generator marks chapters 2–10 as outlines until they are developed into student workbooks.
+Edit `site/index.html`, `site/style.css`, or `tools/build_site.py` on main; the legacy gh-pages branch is no longer used for deployment. The site generator marks chapters 3–10 as outlines until they are developed into student workbooks.
 
 ### Short worksheet path
 
-Use `make worksheet1` to build the three one-page mini-lessons for Lesson 1. The full illustrated chapter remains available separately for reference and enrichment. The website presents the worksheet as the primary student activity, with the chapter available as an optional supplement.
+Use `make worksheet1` or `make worksheet2` to build three one-page mini-lessons for each completed lesson. The full illustrated chapter remains available separately for reference and enrichment. The website presents the worksheet as the primary student activity, with the chapter available as an optional supplement.

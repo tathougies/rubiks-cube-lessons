@@ -51,7 +51,15 @@ Ask the child to (1) identify the goal, (2) explain what will move, (3) predict 
 
 ### 2 — Notation
 
-**Watch for:** clockwise when viewing B or D from the wrong direction; moving the entire cube mid-algorithm. **Answers:** “up counterclockwise, right twice” = U' R2; `(R2 U)3` represents 9 quarter-turns if a half-turn counts as two quarter-turns.
+**Short worksheet path:** Give one page at a time. 2A explores quarter and half turns; 2B names faces and distinguishes clockwise from counterclockwise; 2C reads primes, half turns and short sequences. All three can be done on a scrambled cube. A removable marker helps track one corner during 2A; remove it afterward. No solving or memorizing algorithms is required yet.
+
+**Teaching tip:** Fix front and top by putting a cube on a table or marking its front direction. For B or D, temporarily look directly at the named face to establish clockwise, then restore the original orientation. The letters name directions, never colors. For a half turn either direction gives the same result. Read moves left to right, completing each layer turn before the next.
+
+**Worksheet answers:** 2A: the marker travels upper-left, upper-right, lower-right, lower-left, then back to upper-left. Two quarter turns make a half turn; four make a full turn; 180 and 360 degrees. 2B: F, R, D, U, B, L; yes, F followed by F' restores the starting state. 2C: U, F2, R'; yes, F F' U2 U2 restores the entire state. Accept any valid three-move code.
+
+**Full chapter answers:** Quarter turn 90 degrees, half turn 180 degrees; U' R2; arrows should follow the directions of clock hands and their reverse; R2 U R2 U is six quarter turns. The optional repetition expands to R U R U R U. For the partner challenge, compare all six faces from identical starting states and holding orientations. The simple return-to-start sequences in Lesson 2 are checked on labeled stickers by the turn test; this is not yet a verification of the later solving algorithms.
+
+**Milestone:** Have her point to all six faces and execute a short mixed sequence with fixed front and top. Give help on B and D if needed. Stop once the directions and symbols make sense; Lesson 3 will use them to teach the white cross.
 
 ### 3 — Identity and white cross
 

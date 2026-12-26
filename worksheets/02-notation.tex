@@ -1,0 +1,98 @@
+\documentclass[12pt,oneside,letterpaper]{book}
+\usepackage{style/book}
+\usepackage{style/workbook}
+\usepackage{style/turns}
+\geometry{margin=.72in,headheight=15pt,headsep=12pt,footskip=24pt}
+\fancyhead[L]{\small\sffamily Cube mathematics}
+\fancyhead[R]{\small\sffamily Lesson 2}
+\newcommand{\sheettitle}[3]{%
+ {\small\bfseries\color{cubeGreen}WORKSHEET #1 \hfill About 10 minutes}\par
+ {\fontsize{29}{34}\selectfont\bfseries\color{cubeBlue}#2}\par
+ \vspace{4pt}Name: \blank[6cm] \hfill Date: \blank[3cm]\par
+ \medskip\textbf{Today's discovery:} #3\par\medskip}
+\newcommand{\activity}[2]{\par\bigskip{\large\bfseries\color{cubeGreen}#1. #2}\par\smallskip}
+\begin{document}
+\sheettitle{2A}{How far did it turn?}{A turn is a fraction of a circle.}
+Look at these clocks. The arrows start at 12.
+\begin{center}
+\begin{tabular}{ccc}
+\turnclock{0}&\turnclock{-90}&\turnclock{-270}\\
+\textbf{Quarter turn}&\textbf{Half turn}&\textbf{Full turn}\\
+$\frac14$ of a circle&$\frac12$ of a circle&1 whole circle
+\end{tabular}
+\end{center}
+\activity{1}{Try it}
+Look straight at one face of your cube. Put a little removable paper marker on its upper-left corner. Turn that face clockwise by a quarter turn. Where is the marker now? Draw dots to show what happens after each turn.
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+\foreach \x/\n in {0/0,4/1,8/2,12/3}{\facegrid{\x}{0}{stGray}\node at (\x+1.5,-.45){\n\ turns};}
+\fill[cubeBlue] (.5,2.5) circle(.22);
+\end{tikzpicture}
+\end{center}
+\activity{2}{Make a whole}
+Do one more quarter turn. Where is the marker now? \worklines{1}
+How many quarter turns make a half turn? \blank[2cm]\par
+How many quarter turns make a full turn? \blank[2cm]
+\activity{3}{Look at the numbers}
+A quarter turn is $90^\circ$. Fill in the missing numbers.
+\begin{center}
+$90^\circ+90^\circ=\blank[2cm]^\circ$\qquad
+$4\times90^\circ=\blank[2cm]^\circ$
+\end{center}
+\workbox{Remember}{Four quarter turns of the same face bring the cube back to where it started.}
+\clearpage
+\sheettitle{2B}{Meet the six letters}{Each face has a name.}
+Hold the cube with one face pointing toward you. Keep that front face and the top face in place.
+\begin{center}
+\facemap
+\end{center}
+\begin{center}
+\textbf{U} Up\quad\textbf{D} Down\quad\textbf{F} Front\quad\textbf{B} Back\quad\textbf{L} Left\quad\textbf{R} Right
+\end{center}
+\activity{1}{Find the faces}
+Touch each face. Write its letter in the blank.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{lll}
+Front \blank & Right \blank & Down \blank\\
+Up \blank & Back \blank & Left \blank
+\end{tabular}
+\end{center}
+\activity{2}{Which direction?}
+Imagine looking straight at the face you're turning. Follow the arrows with your finger.
+\begin{center}
+\begin{tabular}{cc}
+\turnface{F}{0}&\turnface{F}{180}\\
+Clockwise: F & Counterclockwise: F'
+\end{tabular}
+\end{center}
+Try F, then F' on your cube. Does it look the same as before? \quad YES \quad NO
+\workbox{Remember}{Clockwise is always as seen looking directly at the named face, even for the back or bottom. Turn only that layer.}
+\clearpage
+\sheettitle{2C}{Read the secret code}{A few letters can tell someone exactly how to turn a cube.}
+\begin{center}
+\begin{tabular}{ccc}
+\turnface{R}{0}&\turnface{R}{180}&\turnface{R}{-90}\\
+\movecard{R}&\movecard{R'}&\movecard{R2}\\
+clockwise&counterclockwise&half turn
+\end{tabular}
+\end{center}
+\activity{1}{Write the code}
+Turn up clockwise: \blank[2cm]\qquad Turn front halfway: \blank[2cm]\par
+Turn right counterclockwise: \blank[2cm]
+\activity{2}{Follow the code}
+Keep the front and top pointing the same way. Read left to right.
+\begin{center}
+\movecard{F}\quad\movecard{F'}\quad\movecard{U2}\quad\movecard{U2}
+\end{center}
+Before you try: will your cube return to how it looked at the start? \quad YES \quad NO\par
+Try it. What happened? \worklines{1}
+\activity{3}{Be a programmer}
+Make up three moves of your own. Write them in the boxes. Ask someone to read your code aloud while you follow it.
+\begin{center}
+\movecard{\phantom{R}}\quad\movecard{\phantom{R}}\quad\movecard{\phantom{R}}
+\end{center}
+\begin{center}
+$\square$ I can read cube code!\qquad $\square$ I'm still practicing.
+\end{center}
+\end{document}

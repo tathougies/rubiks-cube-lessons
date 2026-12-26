@@ -51,4 +51,4 @@ Replace these outlines with 8–12 pages of child-facing narrative per chapter; 
 
 ## Short worksheet path
 
-The full chapters remain reference and enrichment material. The primary student path is a sequence of single-concept, roughly 10-minute printable worksheets with concrete activities, simple diagrams, a few questions, and one discovery per page. Lesson 1 uses three sheets: identify piece families, count pieces, and locate piece homes. Revisit advanced vocabulary in later lessons as needed.
+The full chapters remain reference and enrichment material. The primary student path is a sequence of single-concept, roughly 10-minute printable worksheets with concrete activities, simple diagrams, a few questions, and one discovery per page. Lesson 1 uses three sheets: identify piece families, count pieces, and locate piece homes. Lesson 2 uses three sheets: fractions of turns, face names and viewing direction, and reading and writing short move sequences. Revisit advanced vocabulary in later lessons as needed.

@@ -1,0 +1,26 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/turns}[2026/12/26 Face-turn diagrams]
+% Schematic clock: arrow starts at twelve o'clock, ends at angle #1.
+\newcommand{\turnclock}[1]{\begin{tikzpicture}[scale=.95]
+\path[use as bounding box] (-1.6,-1.6) rectangle (1.6,1.6);
+\draw[thick,cubeGray] (0,0) circle (1.25);
+\foreach \a in {0,30,...,330}{\draw[cubeGray!65] (\a:1.12)--(\a:1.25);}
+\foreach \a/\n in {90/12,0/3,270/6,180/9}{\node[font=\small] at (\a:.86){\n};}
+\draw[thick,cubeGray!65] (0,0)--(90:.64);
+\draw[very thick,cubeBlue,-{Stealth[length=3mm]}] (90:1.48) arc[start angle=90,end angle=#1,radius=1.48];
+\fill[cubeGray] (0,0) circle (1.5pt);
+\end{tikzpicture}}
+% Face-on schematic, with no implied scramble or sticker colors.
+\newcommand{\turnface}[2]{\begin{tikzpicture}[scale=.68]
+\path[use as bounding box] (-2.4,-2.4) rectangle (2.4,2.4);
+\facegrid{-1.5}{-1.5}{stGray}
+\node[font=\large\bfseries] at (0,0){#1};
+\draw[very thick,cubeBlue,-{Stealth[length=3mm]}] (90:2.23) arc[start angle=90,end angle=#2,radius=2.23];
+\end{tikzpicture}}
+% Net of positional face labels: not tied to any particular color scheme.
+\newcommand{\facemap}{\begin{tikzpicture}[scale=.66]
+\foreach \x/\y/\lab/\col in {3/6/U/stYellow,0/3/L/stOrange,3/3/F/stGreen,6/3/R/stRed,9/3/B/stBlue,3/0/D/stWhite}{
+\facegrid{\x}{\y}{\col!65}
+\node[font=\Large\bfseries] at (\x+1.5,\y+1.5){\lab};}
+\end{tikzpicture}}
+\newcommand{\movecard}[1]{\fcolorbox{cubeBlue!45}{cubeBlue!5}{\rule[-.45cm]{0pt}{1.1cm}\makebox[1.35cm]{\Large\bfseries #1}}}

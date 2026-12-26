@@ -1,6 +1,6 @@
 /build/
 /book.pdf
-/lesson-01.pdf
+/lesson-*.pdf
 *.aux
 *.log
 *.fls
@@ -10,4 +10,4 @@
 
 /site-output/
 
-/worksheet-01.pdf
+/worksheet-*.pdf
