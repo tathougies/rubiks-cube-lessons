@@ -22,9 +22,13 @@ book: check $(CONVERTED) build/parent-guide.tex main.tex style/book.sty style/wo
 	cp build/main.pdf book.pdf
 
 clean:
-	rm -rf build book.pdf lesson-01.pdf
+	rm -rf build book.pdf lesson-01.pdf site-output
 
 .PHONY: lesson1
 lesson1: build/chapters/01-geometry.tex lesson-01.tex style/book.sty style/workbook.sty
 	$(LATEXMK) -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build lesson-01.tex
 	cp build/lesson-01.pdf lesson-01.pdf
+
+.PHONY: site
+site: book lesson1
+	python3 tools/build_site.py
