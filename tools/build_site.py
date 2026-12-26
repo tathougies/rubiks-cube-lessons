@@ -37,6 +37,7 @@ def extract(start, end, name):
 
 shutil.copyfile(root / 'book.pdf', dest / 'pdf/book.pdf')
 shutil.copyfile(root / 'lesson-01.pdf', dest / 'pdf/lesson-01.pdf')
+shutil.copyfile(root / 'worksheet-01.pdf', dest / 'pdf/worksheet-01.pdf')
 for i in range(2, 11):
     extract(starts[i-1], starts[i], f'lesson-{i:02}.pdf')
 extract(starts[10], starts[11], 'parent-guide.pdf')
@@ -54,12 +55,16 @@ topics = [
 ]
 cards = []
 for i, (title, topic) in enumerate(zip(titles, topics), 1):
-    # Published status can be updated here as each chapter is completed.
-    ready = i == 1
-    status = f'Student workbook · {len(PdfReader(dest / "pdf/lesson-01.pdf").pages)} pages' if ready else 'Curriculum outline · in development'
-    cards.append(f'''<a class="lesson{' ready' if ready else ''}" href="pdf/lesson-{i:02}.pdf">
-      <span class="num">{i:02}</span><div><h3>{escape(title.split(': ',1)[1])}</h3>
-      <p>{escape(topic)}</p><span class="tag">{status} · Open PDF ↗</span></div></a>''')
+    if i == 1:
+        pages = len(PdfReader(dest / "pdf/worksheet-01.pdf").pages)
+        cards.append(f'''<article class="lesson ready">
+          <span class="num">{i:02}</span><div><h3>{escape(title.split(': ',1)[1])}</h3>
+          <p>{escape(topic)}</p><div class="lesson-links"><a class="tag worksheet-link" href="pdf/worksheet-01.pdf">Print worksheets · {pages} pages ↗</a>
+          <a class="tag" href="pdf/lesson-01.pdf">Full chapter ↗</a></div></div></article>''')
+    else:
+        cards.append(f'''<a class="lesson" href="pdf/lesson-{i:02}.pdf">
+          <span class="num">{i:02}</span><div><h3>{escape(title.split(': ',1)[1])}</h3>
+          <p>{escape(topic)}</p><span class="tag">Curriculum outline · in development · Open PDF ↗</span></div></a>''')
 # Exact solved-cube geometry; generate each of the nine visible tiles on three planes.
 def project(x,y,z):
     return (150+40*(x-y), 150+20*(x+y)-45*z)

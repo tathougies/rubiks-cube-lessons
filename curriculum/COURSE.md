@@ -48,3 +48,7 @@ Every lesson starts with a question that can be tested with the cube. The parent
 ## Next-stage production requirements
 
 Replace these outlines with 8–12 pages of child-facing narrative per chapter; add programmatically verified cube diagrams, printable workbook pages, a solutions key, and automated cube-simulator tests for every stated algorithm and placement case.
+
+## Short worksheet path
+
+The full chapters remain reference and enrichment material. The primary student path is a sequence of single-concept, roughly 10-minute printable worksheets with concrete activities, simple diagrams, a few questions, and one discovery per page. Lesson 1 uses three sheets: identify piece families, count pieces, and locate piece homes. Revisit advanced vocabulary in later lessons as needed.

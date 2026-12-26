@@ -50,3 +50,7 @@ On a push to `main`, GitHub Actions builds the site, publishes the generated fil
 The intended public address is https://tathougies.github.io/rubiks-cube-lessons/ once Pages is enabled and deployed.
 
 Edit `site/index.html`, `site/style.css`, or `tools/build_site.py` on main; never edit generated files on gh-pages directly. The site generator marks chapters 2–10 as outlines until they are developed into student workbooks.
+
+### Short worksheet path
+
+Use `make worksheet1` to build the three one-page mini-lessons for Lesson 1. The full illustrated chapter remains available separately for reference and enrichment. The website presents the worksheet as the primary student activity, with the chapter available as an optional supplement.
